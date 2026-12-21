@@ -1,0 +1,47 @@
+# --- installed by install.sh (never commit) ---
+node_modules/
+.venvs/
+openfilm/
+openfilm-src/
+ghost-editor/
+code2video-templates/
+ai-video-editor-template/
+tools/bin/
+tools/node/
+tools/bun/
+tools/uv/
+tools/tmp/
+tools/fonts/cache/
+tools/fonts/root/
+tools/fonts/fonts.conf
+tools/chrome-libs/
+voices/*.onnx
+voices/*.onnx.json
+final-wrap/.remotion/
+final-wrap/package-lock.json
+final-wrap/public/source*
+final-wrap/public/logo.png
+final-wrap/public/fonts/*.ttf
+fonts/*.ttf
+
+# --- secrets: never commit ---
+.env
+.env.*
+!.env.example
+
+# --- generated ad files ---
+examples/*/out/
+examples/*/audio/
+examples/*/build/
+examples/*/captions.json
+examples/*/film/.openfilm/
+examples/*/film/assets/fonts/
+examples/photo-ad-9s/assets/*.png
+examples/photo-ad-9s/film/assets/img/*.jpg
+!examples/photo-ad-9s/assets/.gitkeep
+!examples/photo-ad-9s/film/assets/img/.gitkeep
+
+# --- misc ---
+__pycache__/
+*.pyc
+.DS_Store
