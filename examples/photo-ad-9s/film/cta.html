@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/ad.css">
+<style>
+  .stage { background: radial-gradient(760px 620px at 92% 2%, rgba(198,244,50,.2), transparent 62%), radial-gradient(860px 760px at 4% 100%, rgba(240,20,106,.22), transparent 64%), linear-gradient(180deg, #1d2128 0%, #0e1218 100%); }
+  #card { position: absolute; left: 250px; top: 226px; width: 580px; height: 580px; border-radius: 42px; overflow: hidden; background: #f7f4ec; box-shadow: 0 34px 90px rgba(0,0,0,.62), 0 0 0 10px rgba(198,244,50,.12); transform-origin: center center; }
+  #prod { width: 580px; height: 580px; object-fit: cover; display: block; transform-origin: 52% 46%; }
+  #brand { position: absolute; left: 0; top: 846px; width: 1080px; display: flex; align-items: center; justify-content: center; gap: 22px; transform-origin: center center; }
+  #brand img { width: 144px; height: 144px; border-radius: 32px; object-fit: cover; display: block; border: 5px solid #c6f432; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  #word { font-family: "InterVar", Arial, sans-serif; font-weight: 900; font-size: 82px; letter-spacing: -2px; color: #ffffff; line-height: 1; }
+  #btnWrap { position: absolute; left: 70px; top: 1034px; width: 940px; height: 132px; transform-origin: center center; }
+  #btn { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 30px; background: linear-gradient(180deg, #d3ff45 0%, #c6f432 55%, #b2e01c 100%); display: flex; align-items: center; justify-content: center; gap: 20px; overflow: hidden; box-shadow: 0 22px 56px rgba(198,244,50,.34), inset 0 -5px 0 rgba(19,24,32,.18); }
+  #btnText { font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; font-weight: 900; font-size: 66px; letter-spacing: 1.5px; color: #131820; line-height: 1; white-space: nowrap; text-transform: uppercase; position: relative; z-index: 2; }
+  #sheen { position: absolute; left: 0; top: -40px; width: 190px; height: 240px; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.72) 50%, rgba(255,255,255,0) 100%); transform: skewX(-18deg); z-index: 1; }
+  #sub { position: absolute; left: 0; top: 1192px; width: 1080px; text-align: center; font-weight: 700; font-size: 29px; letter-spacing: 3.5px; color: rgba(255,255,255,.8); text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:repeating-linear-gradient(135deg, rgba(255,255,255,.028) 0 2px, rgba(0,0,0,0) 2px 24px)"></div>
+
+  <!-- product photo in the middle -->
+  <div id="card">
+    <img id="prod" src="assets/img/photo3.jpg" alt="">
+  </div>
+
+  <!-- brand row (edit the name below) -->
+  <div id="brand">
+    <img src="assets/img/logo.png" alt="">
+    <div id="word">Your<span style="color:#c6f432">Brand</span></div>
+  </div>
+
+  <!-- CTA button -->
+  <div id="btnWrap">
+    <div id="btn">
+      <span id="sheen"></span>
+      <span id="btnText">Link in Bio — Order Today</span>
+      <svg id="arrow" width="52" height="36" viewBox="0 0 52 36" style="position:relative;z-index:2">
+        <path d="M3 18 H45 M31 5 L46 18 L31 31" fill="none" stroke="#131820" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="sub">Free shipping · Shop today</div>
+</div>
+
+<script src="assets/ad.js"></script>
+<script>
+  const q = (id) => document.getElementById(id);
+  window.film = {
+    duration: 3.0,
+    ready: ad.ready(),
+    frame(t) {
+      // product card pop + slow zoom
+      const pc = ad.seg(t, 0.0, 0.42);
+      const ec = ad.back(pc, 1.8);
+      q("card").style.opacity = String(ad.clamp(pc * 2.4));
+      q("card").style.transform = `scale(${ad.lerp(0.78, 1, ec)}) rotate(${ad.lerp(-4.5, 0, ad.easeOut(pc))}deg) translateY(${ad.lerp(26, 0, ad.easeOut(pc))}px)`;
+      q("prod").style.transform = `scale(${ad.lerp(1.0, 1.07, ad.seg(t, 0.1, 3.0))}) translate(${ad.lerp(0, -6, ad.seg(t, 0.1, 3.0))}px, ${ad.lerp(0, -8, ad.seg(t, 0.1, 3.0))}px)`;
+
+      // brand row pop
+      ad.pop(q("brand"), t, 0.16, { dur: 0.36, from: 0.62, s: 2.4 });
+
+      // button slam-pop, then steady pulse
+      const pb = ad.seg(t, 0.32, 0.62);
+      const eb = ad.back(pb, 2.6);
+      const pulseOn = ad.seg(t, 0.72, 1.0);
+      const pulse = 1 + 0.024 * pulseOn * Math.sin((t - 0.72) * Math.PI * 2 * 1.6);
+      q("btnWrap").style.opacity = String(ad.clamp(pb * 2.6));
+      q("btnWrap").style.transform = `scale(${ad.lerp(0.6, 1, eb) * pulse}) rotate(${ad.lerp(-2, 0, ad.easeOut(pb))}deg)`;
+
+      // sheen sweep: one pass every ~0.5 s once the button is in
+      const sp = ad.seg(t, 0.62, 3.0);
+      const cyc = sp > 0 ? ((sp * 2.1) % 1) : 0;
+      q("sheen").style.transform = `translateX(${ad.lerp(-260, 1060, ad.easeInOut(cyc))}px) skewX(-18deg)`;
+      q("sheen").style.opacity = sp > 0 ? "1" : "0";
+
+      // arrow nudges right with the pulse
+      q("arrow").style.transform = `translateX(${5 + 5 * pulseOn * Math.sin((t - 0.72) * Math.PI * 2 * 1.6)}px)`;
+
+      ad.fadeUp(q("sub"), t, 0.50, { dur: 0.4, dy: 14 });
+    },
+  };
+</script>
+</body>
+</html>

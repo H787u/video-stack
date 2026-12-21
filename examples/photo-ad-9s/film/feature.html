@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="assets/ad.css">
+<style>
+  .stage { background: linear-gradient(158deg, #f9f6ef 0%, #efe9db 100%); }
+  #card { position: absolute; left: 140px; top: 600px; width: 800px; height: 800px; border-radius: 46px; overflow: hidden; border: 8px solid #ffffff; box-shadow: 0 34px 80px rgba(19,24,32,.22); transform-origin: center center; background: #ddd; }
+  #prod { width: 800px; height: 800px; object-fit: cover; display: block; transform-origin: 50% 45%; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <!-- clean studio plate -->
+  <div class="abs" style="left:-200px;top:-190px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 40% 40%, rgba(198,244,50,.55), rgba(198,244,50,0) 70%)"></div>
+  <div class="abs" style="left:620px;top:1240px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle at 50% 50%, rgba(240,20,106,.14), rgba(240,20,106,0) 70%)"></div>
+  <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:repeating-linear-gradient(135deg, rgba(19,24,32,.03) 0 2px, rgba(0,0,0,0) 2px 24px)"></div>
+
+  <!-- headline -->
+  <div id="kicker" class="abs" style="left:60px;top:210px;font-weight:800;font-size:30px;letter-spacing:6px;color:#7a5a22;text-transform:uppercase">Why you'll love it</div>
+  <div id="hl1" class="abs hl" style="left:54px;top:246px;font-size:160px;color:#131820;transform-origin:left center">SIMPLE</div>
+  <div id="hl2" class="abs" style="left:52px;top:382px;background:#c6f432;padding:6px 24px 12px 20px;border-radius:12px;box-shadow:0 12px 0 rgba(19,24,32,.14);transform-origin:left center">
+    <span class="hl" style="font-size:160px;color:#131820;line-height:0.82">BY DESIGN</span>
+  </div>
+
+  <!-- product photo in a clean card -->
+  <div id="card"><img id="prod" src="assets/img/photo2.jpg" alt=""></div>
+
+  <!-- badges -->
+  <div id="chip1" class="chip" style="left:44px;top:566px">
+    <span class="dot"></span><span>Built to last</span>
+  </div>
+  <div id="chip2" class="chip" style="left:452px;top:1136px">
+    <span class="dot"></span><span>Ready for every day</span>
+  </div>
+</div>
+
+<script src="assets/ad.js"></script>
+<script>
+  const q = (id) => document.getElementById(id);
+  const CHIP1 = 0.54, CHIP2 = 1.55; // scene-local seconds (the scene starts at 3.0s in the film)
+
+  window.film = {
+    duration: 3.0,
+    ready: ad.ready(),
+    frame(t) {
+      ad.fadeUp(q("kicker"), t, 0.03, { dur: 0.3, dy: -14 });
+      ad.slam(q("hl1"), t, 0.08, { dur: 0.22, from: 1.22, dy: 26 });
+      ad.slam(q("hl2"), t, 0.22, { dur: 0.24, from: 1.16, dy: 30 });
+      q("hl2").style.transform += " skewX(-2deg)";
+
+      // card: pop in, then slow push + tiny pan
+      const pIn = ad.seg(t, 0.05, 0.43);
+      const settle = ad.back(pIn, 2.0);
+      const zoom = ad.lerp(1.0, 1.058, ad.seg(t, 0.43, 3.0));
+      const easeP = ad.easeOut(pIn);
+      q("card").style.opacity = String(ad.clamp(pIn * 3.0));
+      q("card").style.transform = `translate(${(1 - easeP) * 24}px, ${(1 - easeP) * 34}px) rotate(${ad.lerp(-2.2, 0, easeP)}deg) scale(${ad.lerp(0.86, 1, settle) * zoom})`;
+      q("prod").style.transform = `scale(${ad.lerp(1.0, 1.06, ad.seg(t, 0.43, 3.0))}) translate(${ad.lerp(0, -6, ad.seg(t, 0.43, 3.0))}px, ${ad.lerp(0, -8, ad.seg(t, 0.43, 3.0))}px)`;
+
+      ad.pop(q("chip1"), t, CHIP1, { dur: 0.3, from: 0.72, s: 2.4 });
+      ad.pop(q("chip2"), t, CHIP2, { dur: 0.3, from: 0.72, s: 2.4 });
+    },
+  };
+</script>
+</body>
+</html>

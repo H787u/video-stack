@@ -1,0 +1,40 @@
+{
+  "name": "photo-ad-9s",
+  "duration": 9.0,
+  "voice": "en_US-ryan-high",
+  "length_scale": 0.8,
+  "lead": 0.12,
+  "min_gap": 0.15,
+  "tail_min": 0.15,
+  "line_offsets": [0.12, 3.12, 6.12],
+  "lines": [
+    "Stop scrolling. Meet your next upgrade.",
+    "Built to last, and ready for every day.",
+    "Tap the link in bio and get yours today."
+  ],
+  "whisper_model": "small.en",
+  "lang": "en",
+  "music": "infinity",
+  "music_ss": 16.0,
+  "music_under_voice_db": 18.0,
+  "sfx": [
+    [0.06, "whoosh-cine", -13.0],
+    [0.08, "cc0-deep-boom", -15.0],
+    [3.0, "whoosh-1", -16.0],
+    [3.06, "pop-1", -15.0],
+    [3.54, "pop-3", -15.0],
+    [4.55, "pop-3", -15.0],
+    [6.0, "whoosh-2", -15.0],
+    [6.06, "impact-1", -15.0],
+    [6.16, "pop-1", -16.0],
+    [6.34, "ding-1", -22.0]
+  ],
+  "logo": "assets/logo.png",
+  "brand": "",
+  "logo_corner": "top-right",
+  "logo_opacity": 0.85,
+  "caption_bottom": 410,
+  "crf": 18,
+  "concurrency": 2,
+  "out": "out/photo-ad-9s.mp4"
+}
