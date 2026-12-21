@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 video-stack contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------------------------------------------------------------
+This license covers only the files in this repository (installer, helper
+scripts, the final-wrap Remotion layer and the example ad).
+
+Third-party software that install.sh downloads or installs keeps its own
+license and is NOT redistributed here:
+  - openfilm (npm package / github.com/openfilm/openfilm)
+  - Remotion (github.com/remotion-dev/remotion) — free for individuals and
+    small teams; larger companies need a Remotion company license
+  - ghost-editor (github.com/kurbaitaev/ghost-editor, MIT) and its music/SFX
+    library (downloaded from their original sources by library_restore.py)
+  - code2video-templates (github.com/vargHQ/code2video-templates)
+  - ai-video-editor-template (github.com/danbuica/ai-video-editor-template)
+  - Piper (github.com/OHF-Voice/piper1-gpl) and rhasspy/piper-voices models
+  - FFmpeg static builds (johnvansickle.com / evermeet.cx), Node.js, Bun, uv
+  - Fonts: Inter, Barlow Condensed, Archivo Black, Bebas Neue (SIL OFL 1.1,
+    see fonts/OFL-NOTICE.md)
